@@ -96,7 +96,7 @@ router.post("/:studentId",authenticateToken,checkRoleStudent,(req:CustomRequest,
                     message:"StudentId && CourseId is already exists"
                 })
             }
-            if (!students[foundIndex].courses) {
+            if (students[foundIndex] && !students[foundIndex].courses) {
                 students[foundIndex].courses = [];
                 }
             students[foundIndex]?.courses?.push(req.body.courseId);
@@ -135,11 +135,13 @@ router.delete("/:studentId",authenticateToken,checkRoleStudent,(req:CustomReques
                     message:"Enrollment does not exists"
                 })
             }
-            students[studentIndex]?.courses?.splice(courseIndex,1)
-            return res.status(200).json({
-                success:true,
-                message:`Student ${req.body.studentId} && Course ${req.body.courseId} has been deleted successfully.`
-            })
+            if(courseIndex){
+                students[studentIndex]?.courses?.splice(courseIndex,1)
+                return res.status(200).json({
+                    success:true,
+                    message:`Student ${req.body.studentId} && Course ${req.body.courseId} has been deleted successfully.`
+                })
+            }
         }
 
         return res.status(403).json({
