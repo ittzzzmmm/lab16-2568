@@ -49,7 +49,7 @@ router.post("/login", (req: Request, res: Response) => {
                 message: "Invalid username or password!",
             })
         }
-
+ 
     // 3. create JWT token (with user info object as payload) using JWT_SECRET_KEY
     //    (optional: save the token as part of User data)
 
@@ -59,7 +59,7 @@ router.post("/login", (req: Request, res: Response) => {
             username: user.username,
             studentId: user.studentId,
             role: user.role,
-        },jwt_secret,{ expiresIn: "5m"});
+        },jwt_secret,{ expiresIn: "1d"});
          
     // 4. send HTTP response with JWT token
         res.status(200).json({

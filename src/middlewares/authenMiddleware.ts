@@ -17,7 +17,8 @@ export const authenticateToken = (
 ) => {
   // 1. check Request if "authorization" header exists
   //    and container "Bearer ...JWT-Token..."
-  const authHeader = req.headers["authorization"];
+  console.log("here",req.headers)
+  const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
     return res.status(401).json({
       success: false,
